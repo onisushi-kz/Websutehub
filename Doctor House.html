@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Doctor House</title>
+<link href="https://fonts.googleapis.com/css2?family=Exo+2:ital,wght@1,700;1,800&family=Manrope:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f5fbf7;--ink:#0b2a17;--mute:#4f6f5a;--line:#cfe8d6;--sf:#e6f5ea;--g:#1fc24a;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#06140b;--ink:#eafbef;--mute:#9bb8a5;--line:#1d3a27;--sf:#0d2217}}
+:root[data-theme="dark"]{--bg:#06140b;--ink:#eafbef;--mute:#9bb8a5;--line:#1d3a27;--sf:#0d2217}
+.demo-bn{background:#ffe27a;color:#3a2a00;text-align:center;font:800 13px Manrope,sans-serif;padding:8px 12px}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.55 Manrope,system-ui,sans-serif;overflow-x:hidden}
+h1,h2,h3{font-family:"Exo 2",Manrope,sans-serif;font-style:italic;font-weight:800;margin:0;line-height:1.05}
+.wrap{max-width:960px;margin:0 auto;padding:0 20px}
+.bar{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px 16px;background:var(--bg);border-bottom:1px solid var(--line)}
+.logo{display:flex;align-items:center;gap:8px;font:italic 800 17px "Exo 2",sans-serif;text-decoration:none;color:var(--ink)}
+.logo i{width:28px;height:28px;border-radius:7px;background:var(--g);color:#fff;display:grid;place-items:center;font-size:16px}
+.tools{display:flex;align-items:center;gap:8px}
+.lang{display:flex;border:1px solid var(--ink);border-radius:99px;overflow:hidden}
+.lang button{border:0;background:none;color:var(--ink);font:800 12px Manrope;padding:6px 9px;cursor:pointer;transition:.25s}
+.lang button.on{background:var(--g);color:#04210d}
+.ib{border:1px solid var(--ink);background:none;color:var(--ink);border-radius:99px;height:30px;min-width:30px;padding:0 8px;font:800 12px Manrope;cursor:pointer}
+.ib[aria-pressed="true"]{background:var(--ink);color:var(--bg)}
+.hero{position:relative;background:linear-gradient(160deg,#0c6b29 0%,#1fc24a 100%);color:#fff;padding:56px 0 0;overflow:hidden}
+.hero .wrap{position:relative}
+.mark{width:84px;height:84px;margin-bottom:18px}
+.mark path{fill:none;stroke:#fff;stroke-width:6;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:420;stroke-dashoffset:420;animation:draw 1.6s .2s ease forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+.hero h1{font-size:clamp(46px,14vw,96px);letter-spacing:-.02em}
+.hero h1 span{display:inline-block;opacity:0;transform:translateY(30px) skewX(-8deg);animation:in .7s cubic-bezier(.2,.8,.2,1) forwards}
+.hero h1 span+span{animation-delay:.35s}
+@keyframes in{to{opacity:1;transform:none}}
+.hero p{max-width:34ch;font-size:18px;margin:16px 0 26px;opacity:0;animation:in .7s .8s forwards}
+.cta{display:flex;flex-wrap:wrap;gap:12px;opacity:0;animation:in .7s 1s forwards;padding-bottom:40px}
+.btn{position:relative;overflow:hidden;display:inline-flex;align-items:center;justify-content:center;gap:8px;border:1px solid var(--ink);border-radius:14px;padding:14px 22px;font:800 16px Manrope,sans-serif;cursor:pointer;text-decoration:none;transition:transform .2s;background:var(--g);color:#04210d;border-color:var(--g)}
+.btn:active{transform:scale(.96)}
+.hero .btn{background:#fff;color:#0c4a1f;border-color:#fff}
+.hero .btn.w{background:none;color:#fff}
+.rip{position:absolute;border-radius:50%;background:currentColor;opacity:.35;transform:scale(0);animation:rip .6s ease-out forwards;pointer-events:none}
+@keyframes rip{to{transform:scale(4);opacity:0}}
+.belt{border-top:1px solid rgba(255,255,255,.35);overflow:hidden;padding:14px 0;white-space:nowrap}
+.belt div{display:inline-block;animation:belt 45s linear infinite}
+.belt span{display:inline-block;margin-right:10px;padding:7px 14px;border:1px solid rgba(255,255,255,.75);border-radius:99px;font-size:14px;font-weight:600}
+@keyframes belt{to{transform:translateX(-50%)}}
+section{padding:52px 0}
+h2{font-size:clamp(30px,7vw,44px);margin-bottom:8px}
+.lead{color:var(--mute);margin:0 0 26px;max-width:46ch}
+.maps{display:flex;flex-direction:column;gap:10px}
+.map{display:grid;grid-template-columns:auto 1fr auto;align-items:center;column-gap:14px;text-align:left;padding:14px 18px;border-radius:18px;background:var(--sf);border:1px solid var(--line);color:var(--ink);font:inherit;cursor:pointer;transition:.25s}
+.map:hover{background:var(--g);color:#04210d;transform:translateX(6px)}
+.map b{font:800 18px Manrope}.map small{opacity:.65;font-size:13px}
+.dot{width:40px;height:40px;border-radius:50%;border:2px solid currentColor;display:grid;place-items:center;font:800 13px Manrope;transition:transform .4s}
+.map:hover .dot{transform:rotate(-14deg) scale(1.1)}
+.acc{border-top:1px solid var(--line)}
+.acc:last-child{border-bottom:1px solid var(--line)}
+.acc>button{width:100%;display:flex;justify-content:space-between;align-items:center;background:none;border:0;color:var(--ink);font:italic 800 22px "Exo 2",sans-serif;padding:18px 0;cursor:pointer;text-align:left}
+.acc>button::after{content:"+";font:400 28px Manrope;transition:transform .35s}
+.acc.open>button::after{transform:rotate(45deg)}
+.pan{display:grid;grid-template-rows:0fr;transition:grid-template-rows .4s}
+.acc.open .pan{grid-template-rows:1fr}
+.pan>div{overflow:hidden}
+.chips{display:flex;flex-wrap:wrap;gap:8px;padding-bottom:18px}
+.chips span{padding:8px 14px;border-radius:12px;background:var(--sf);border:1px solid var(--line);font-size:14px;font-weight:600}
+.info{display:grid;gap:14px}
+.card{display:flex;flex-wrap:wrap;gap:6px 22px;align-items:center;padding:20px;border:1px solid var(--line);border-radius:18px}
+.card h3{font-size:20px;margin-bottom:6px;width:100%}
+.card p{margin:4px 0;color:var(--mute)}
+.card p::before{content:"— "}
+.card a{color:var(--ink);font-weight:800}
+.big{font:italic 800 44px "Exo 2",sans-serif}
+.call{background:linear-gradient(135deg,#0c6b29,#1fc24a);color:#fff;border-radius:24px;padding:34px 22px;text-align:center}
+.call .num{display:inline-flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:12px;font:italic 800 clamp(20px,6vw,38px) "Exo 2",sans-serif;text-decoration:none;color:#fff;margin:16px 0 20px;padding:10px 20px 10px 12px;border:2px solid rgba(255,255,255,.7);border-radius:99px;background:rgba(255,255,255,.12);transition:.25s}
+.call .num:hover{background:#fff;color:#0c4a1f}
+.ph{width:42px;height:42px;border-radius:50%;background:#fff;display:grid;place-items:center;font-size:20px;font-style:normal;animation:ring 2.4s infinite}
+@keyframes ring{0%,60%,100%{transform:rotate(0)}65%{transform:rotate(-14deg)}75%{transform:rotate(14deg)}85%{transform:rotate(-10deg)}}
+.call .hrs{margin:6px 0 0;opacity:.9}
+.cb{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
+.call .btn.w{background:none;color:#fff;border-color:#fff}
+.call .btn{background:#fff;color:#0c4a1f;border-color:#fff}
+footer{padding:26px 0 96px;color:var(--mute);font-size:13px;text-align:center}
+.reveal{opacity:0;transform:translateY(22px);transition:opacity .6s,transform .6s}
+.reveal.on{opacity:1;transform:none}
+.fab{position:fixed;right:18px;bottom:calc(18px + env(safe-area-inset-bottom,0px));z-index:30;width:58px;height:58px;border-radius:50%;border:2px solid var(--bg);background:var(--g);color:#04210d;font-size:24px;cursor:pointer;box-shadow:0 8px 24px rgba(0,0,0,.35)}
+.fab::before{content:"";position:absolute;inset:-2px;border-radius:50%;border:2px solid var(--g);animation:ping 2s infinite}
+@keyframes ping{to{transform:scale(1.7);opacity:0}}
+.ov{position:fixed;inset:0;z-index:50;background:rgba(0,0,0,.65);opacity:0;pointer-events:none;transition:opacity .3s}
+.ov.on{opacity:1;pointer-events:auto}
+.sheet{position:absolute;left:0;right:0;bottom:0;max-width:560px;margin:0 auto;background:var(--bg);border-radius:26px 26px 0 0;padding:26px 22px calc(26px + env(safe-area-inset-bottom,0px));transform:translateY(100%);transition:transform .45s cubic-bezier(.2,.9,.3,1);border:1px solid var(--line)}
+.ov.on .sheet{transform:none}
+.tag{display:inline-block;background:var(--g);color:#04210d;border-radius:99px;padding:3px 10px;font-size:12px;font-weight:800}
+.sheet h3{font-size:26px;margin:10px 0 12px}
+.step{display:flex;gap:10px;align-items:center;padding:6px 0;color:var(--mute);opacity:.35;transition:.4s}
+.step.on{opacity:1;color:var(--ink)}
+.step i{width:20px;height:20px;border-radius:50%;border:2px solid var(--line);display:grid;place-items:center;font-size:11px;font-style:normal}
+.step.on i{background:var(--g);border-color:var(--g);color:#04210d}
+.url{word-break:break-all;font-size:12px;background:var(--sf);border-radius:10px;padding:10px;margin:12px 0;color:var(--mute)}
+.row{display:flex;gap:10px}.row .btn{flex:1}
+.btn.o{background:none;color:var(--ink);border-color:var(--line)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-delay:0s!important;transition-duration:.01ms!important}.mark path{stroke-dashoffset:0}}
+</style>
+</head>
+<body>
+<div class="demo-bn" data-t="banner"></div>
+<header class="bar">
+  <a class="logo" href="#top"><i>H</i>Doctor House</a>
+  <div class="tools">
+    <div class="lang" id="lang"><button data-l="ru">RU</button><button data-l="kk">KZ</button><button data-l="en">EN</button></div>
+    <button class="ib" id="th" aria-label="Theme">◐</button>
+  </div>
+</header>
+<main id="top">
+<div class="hero">
+  <div class="wrap">
+    <svg class="mark" viewBox="0 0 100 100" aria-hidden="true"><path d="M18 14h34c22 0 34 14 34 36S74 86 52 86H18V14Zm0 36h34M18 86"/></svg>
+    <h1><span>Doctor</span> <span>H@use</span></h1>
+    <p data-t="tag"></p>
+    <div class="cta"><button class="btn" data-act="call">📞 <span data-t="call"></span></button><a class="btn w" href="#route" data-t="how"></a></div>
+  </div>
+  <div class="belt"><div id="belt"></div></div>
+</div>
+
+<section id="route"><div class="wrap">
+  <h2 class="reveal" data-t="routeT"></h2><p class="lead reveal" data-t="routeL"></p>
+  <div class="maps">
+    <button class="map reveal" data-map="2gis"><div class="dot">2G</div><b>2GIS</b><small data-t="open"></small></button>
+    <button class="map reveal" data-map="yandex"><div class="dot">Я</div><b>Yandex Maps</b><small data-t="open"></small></button>
+    <button class="map reveal" data-map="google"><div class="dot">G</div><b>Google Maps</b><small data-t="open"></small></button>
+    <button class="map reveal" data-map="apple"><div class="dot"></div><b>Apple Maps</b><small data-t="open"></small></button>
+  </div>
+</div></section>
+
+<section><div class="wrap">
+  <h2 class="reveal" data-t="svcT"></h2><p class="lead reveal" data-t="svcL"></p>
+  <div id="acc" class="reveal"></div>
+</div></section>
+
+<section><div class="wrap">
+  <h2 class="reveal" data-t="infoT"></h2><br>
+  <div class="info reveal" id="info"></div>
+</div></section>
+
+<section><div class="wrap"><div class="call reveal">
+  <h2 data-t="book"></h2>
+  <p class="hrs" data-t="hrs"></p>
+  <a class="num" href="tel:+77089350245" data-act="call"><span class="ph">📞</span>+7 708 935 02 45</a>
+  <div class="cb"><button class="btn" data-act="call">📞 <span data-t="call"></span></button><a class="btn w" href="https://wa.me/77089350245" target="_blank" rel="noopener">WhatsApp</a></div>
+</div></div></section>
+</main>
+<footer data-t="foot"></footer>
+<button class="fab" data-act="call" aria-label="Call">📞</button>
+
+<div class="ov" id="ov"><div class="sheet">
+  <span class="tag" data-t="demoTag"></span>
+  <h3 id="st"></h3>
+  <div id="steps"></div>
+  <div class="url" id="u"></div>
+  <div class="row"><button class="btn o" id="x" data-t="close"></button><button class="btn" id="go" data-t="real"></button></div>
+</div></div>
+
+<script>
+var D=function(s){return s.split("|")};
+var UI={
+tag:["Медицинский центр: врачи, анализы и диагностика в одном месте.","Медициналық орталық: дәрігерлер, талдаулар және диагностика бір жерде.","Medical center: doctors, lab tests and diagnostics in one place."],
+call:["Позвонить","Қоңырау шалу","Call"],how:["Как добраться","Қалай жетуге болады","Get directions"],
+routeT:["Построить маршрут","Бағыт құру","Get a route"],routeL:["Выберите приложение — маршрут откроется в нём.","Қолданбаны таңдаңыз — бағыт сонда ашылады.","Pick an app and the route opens there."],
+open:["Открыть","Ашу","Open"],svcT:["Услуги","Қызметтер","Services"],svcL:["Врачи, диагностика, анализы и массаж.","Дәрігерлер, диагностика, талдаулар және массаж.","Doctors, diagnostics, tests and massage."],
+infoT:["О центре","Орталық туралы","About"],pay:["Способы оплаты","Төлем тәсілдері","Payment"],acc:["Доступная среда","Қолжетімді орта","Accessibility"],
+rate:["Подтверждённый рейтинг","Расталған рейтинг","Verified rating"],rev:["оценок","баға","ratings"],
+book:["Запись на приём","Қабылдауға жазылу","Book an appointment"],foot:["© Doctor House · Алматы · демо-версия","© Doctor House · Алматы · демо нұсқа","© Doctor House · Almaty · demo version"],ct:["Контакты","Байланыс","Contacts"],hrs:["Ежедневно 8:00–19:00","Күнде 8:00–19:00","Daily 8:00–19:00"],addr:["ЖК Alma City, улица Жунисова, 14/8","Alma City тұрғын кешені, Жүнісов көшесі, 14/8","Alma City complex, Zhunisova St, 14/8"],city:["050035, Алматы, Наурызбайский район","050035, Алматы, Наурызбай ауданы","050035, Almaty, Nauryzbay district"],
+banner:["Это демо-версия сайта","Бұл сайттың демо нұсқасы","This is a demo version of the site"],demoTag:["Демо-режим","Демо режим","Demo mode"],close:["Закрыть","Жабу","Close"],real:["Открыть по-настоящему","Шынымен ашу","Open for real"],
+callT:["Звонок в клинику","Клиникаға қоңырау","Calling the clinic"],
+steps:[["Определяем местоположение","Орналасқан жерді анықтаймыз","Finding your location"],["Открываем приложение","Қолданбаны ашамыз","Opening the app"],["Строим маршрут до Doctor House","Doctor House-қа бағыт құрамыз","Building the route to Doctor House"]],
+g:[["Диагностика","Диагностика","Diagnostics"],["Анализы","Талдаулар","Lab tests"],["Детские врачи","Балалар дәрігерлері","Children's doctors"],["Другие услуги","Басқа қызметтер","Other services"],["Массаж","Массаж","Massage"],["Выезд и онлайн","Үйге шақыру және онлайн","Home visits & online"]]
+};
+var SPEC=["Гинеколог|Гинеколог|Gynecologist","Детские врачи|Балалар дәрігерлері|Pediatric doctors","Медицинские анализы|Медициналық талдаулар|Lab tests","Эндокринолог|Эндокринолог|Endocrinologist","Невролог|Невропатолог|Neurologist","Кардиолог|Кардиолог|Cardiologist","Гастроэнтеролог|Гастроэнтеролог|Gastroenterologist","Хирург|Хирург|Surgeon","Терапевт|Терапевт|General practitioner","Офтальмолог|Офтальмолог|Ophthalmologist","ЛОР (отоларинголог)|ЛОР (отоларинголог)|ENT","Дерматолог|Дерматолог|Dermatologist","Пульмонолог|Пульмонолог|Pulmonologist","Психолог|Психолог|Psychologist","Медицинская диагностика|Медициналық диагностика|Medical diagnostics","Массажист|Массажшы|Masseur"];
+var G=[
+["УЗИ беременных|Жүктілерге УДЗ|Pregnancy ultrasound","УЗИ почек|Бүйрек УДЗ|Kidney ultrasound","ЭКГ|ЭКГ|ECG","УЗИ суставов и мягких тканей|Буындар мен жұмсақ тіндер УДЗ|Joint and soft tissue ultrasound","Урологическое УЗИ|Урологиялық УДЗ|Urological ultrasound","СМАД|СМАД|24h blood pressure monitoring","Холтер|Холтер|Holter monitoring","Чекап для взрослых|Ересектерге чекап|Adult check-up","Тредмил-тест|Тредмил-тест|Treadmill test","Чекап для детей|Балаларға чекап|Child check-up"],
+["Анализ клеща|Кене талдауы|Tick test","Спермограмма|Спермограмма|Semen analysis","Гинекологические анализы|Гинекологиялық талдаулар|Gynecological tests","Срочные анализы|Жедел талдаулар|Urgent tests","Детские анализы крови|Балалардың қан талдаулары|Children's blood tests"],
+["Педиатр|Педиатр|Pediatrician","Детский офтальмолог|Балалар офтальмологы|Pediatric ophthalmologist","Детский ЛОР|Балалар ЛОР дәрігері|Pediatric ENT","Детский невролог|Балалар невропатологы|Pediatric neurologist","Детский дерматолог|Балалар дерматологы|Pediatric dermatologist","Детский хирург|Балалар хирургі|Pediatric surgeon","Детский гинеколог|Балалар гинекологы|Pediatric gynecologist","Детский ортопед-травматолог|Балалар ортопед-травматологы|Pediatric orthopedist","Детский кардиолог|Балалар кардиологы|Pediatric cardiologist","Детский гастроэнтеролог|Балалар гастроэнтерологы|Pediatric gastroenterologist","Детский фтизиатр|Балалар фтизиатры|Pediatric TB specialist","Детский мануальный терапевт|Балалар мануалды терапевті|Pediatric manual therapist"],
+["Гинеколог-эндокринолог|Гинеколог-эндокринолог|Gynecologist-endocrinologist","Дерматокосметолог|Дерматокосметолог|Dermatocosmetologist","Дневной стационар|Күндізгі стационар|Day hospital","Медицинские комиссии|Медициналық комиссиялар|Medical examinations","Детские медкомиссии|Балалардың медкомиссиясы|Children's medical examinations"],
+["Массаж лица|Бет массажы|Facial massage","Оздоровительный массаж|Сауықтыру массажы|Wellness massage"],
+["Выезд на дом|Үйге шақыру|Home visits","Онлайн-услуги|Онлайн қызметтер|Online services"]];
+var PAY=["Оплата картой|Картамен төлеу|By card","Наличный расчёт|Қолма-қол ақша|Cash","Оплата через банк|Банк арқылы төлеу|Via bank","Оплата по QR-коду|QR-код арқылы төлеу|By QR code"];
+var ACC=["Пандус|Пандус|Ramp"];
+var Q="Doctor House, улица Жунисова 14/8, Алматы",MAPS={"2gis":"https://2gis.kz/almaty/search/"+encodeURIComponent(Q),yandex:"https://yandex.com/maps/?text="+encodeURIComponent(Q),google:"https://www.google.com/maps/search/?api=1&query="+encodeURIComponent(Q),apple:"https://maps.apple.com/?q="+encodeURIComponent(Q),call:"tel:+77089350245"};
+var NAMES={"2gis":"2GIS",yandex:"Yandex Maps",google:"Google Maps",apple:"Apple Maps"};
+var lang="ru",li=0,demo=true,cur=null,timers=[],openG=0;
+var $=function(i){return document.getElementById(i)};
+function chips(a){return a.map(function(s){return "<span>"+D(s)[li]+"</span>"}).join("")}
+function render(){
+  document.documentElement.lang=lang==="kk"?"kk":lang;
+  document.querySelectorAll("[data-t]").forEach(function(e){e.textContent=UI[e.dataset.t][li]});
+  var b=chips(SPEC);$("belt").innerHTML=b+b;
+  $("acc").innerHTML=G.map(function(g,i){return '<div class="acc'+(i===openG?" open":"")+'" data-i="'+i+'"><button>'+UI.g[i][li]+'</button><div class="pan"><div><div class="chips">'+chips(g)+'</div></div></div></div>'}).join("");
+  $("info").innerHTML='<div class="card"><h3>'+UI.ct[li]+'</h3><p>'+UI.addr[li]+'</p><p>'+UI.city[li]+'</p><p>'+UI.hrs[li]+'</p><p><a href="tel:+77089350245">+7 708 935 02 45</a></p><p><a href="https://wa.me/77089350245" target="_blank" rel="noopener">WhatsApp</a></p><p><a href="https://www.tiktok.com/@.d0ct0r.huse" target="_blank" rel="noopener">TikTok</a></p></div><div class="card"><h3>'+UI.pay[li]+'</h3>'+PAY.map(function(s){return "<p>"+D(s)[li]+"</p>"}).join("")+'</div><div class="card"><h3>'+UI.acc[li]+'</h3>'+ACC.map(function(s){return "<p>"+D(s)[li]+"</p>"}).join("")+'</div>';
+  document.querySelectorAll("#lang button").forEach(function(x){x.classList.toggle("on",x.dataset.l===lang)});
+  $("steps").innerHTML=UI.steps.map(function(s){return '<div class="step"><i>✓</i>'+s[li]+'</div>'}).join("");
+}
+function setLang(l){lang=l;li={ru:0,kk:1,en:2}[l];try{localStorage.setItem("dh-lang",l)}catch(e){}render()}
+$("lang").onclick=function(e){if(e.target.dataset.l)setLang(e.target.dataset.l)};
+$("acc").onclick=function(e){var a=e.target.closest(".acc");if(!a||!e.target.closest("button"))return;var i=+a.dataset.i;openG=openG===i?-1:i;document.querySelectorAll(".acc").forEach(function(x,j){x.classList.toggle("open",j===openG)})};
+$("th").onclick=function(){var r=document.documentElement,dark=r.dataset.theme?r.dataset.theme==="dark":matchMedia("(prefers-color-scheme:dark)").matches;r.dataset.theme=dark?"light":"dark"};
+function showSheet(k){cur=k;$("st").textContent=k==="call"?UI.callT[li]:NAMES[k];$("u").textContent=MAPS[k];
+  var s=document.querySelectorAll(".step");s.forEach(function(x){x.classList.remove("on")});timers.forEach(clearTimeout);timers=[];$("ov").classList.add("on");
+  s.forEach(function(x,i){timers.push(setTimeout(function(){x.classList.add("on")},500+i*650))})}
+function hide(){$("ov").classList.remove("on")}
+$("x").onclick=hide;$("ov").onclick=function(e){if(e.target===$("ov"))hide()};
+$("go").onclick=function(){if(cur==="call")location.href=MAPS.call;else window.open(MAPS[cur],"_blank","noopener");hide()};
+document.addEventListener("click",function(e){var b=e.target.closest("[data-map],[data-act]");if(!b)return;
+  var r=document.createElement("span"),bb=b.getBoundingClientRect();r.className="rip";r.style.cssText="width:60px;height:60px;left:"+(e.clientX-bb.left-30)+"px;top:"+(e.clientY-bb.top-30)+"px";b.appendChild(r);setTimeout(function(){r.remove()},650);
+  var k=b.dataset.map||"call";if(b.tagName==="A")e.preventDefault();
+  if(demo)showSheet(k);else if(k==="call")location.href=MAPS.call;else window.open(MAPS[k],"_blank","noopener")});
+var io=new IntersectionObserver(function(es){es.forEach(function(x){if(x.isIntersecting){x.target.classList.add("on");io.unobserve(x.target)}})},{threshold:.1});
+document.querySelectorAll(".reveal").forEach(function(el,i){el.style.transitionDelay=(i%4)*70+"ms";io.observe(el)});
+var s0="ru";try{s0=localStorage.getItem("dh-lang")||"ru"}catch(e){}setLang(s0);
+</script>
+</body>
+</html>
